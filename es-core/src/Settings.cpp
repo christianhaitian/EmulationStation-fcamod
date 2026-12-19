@@ -118,6 +118,7 @@ void Settings::setDefaults()
 	mStringMap["GameLoadingIMode"] = "pic";
 	mStringMap["ImagedelayTime"] = "1.5";
 	mBoolMap["EnableRumble"] = false;
+	mBoolMap["EnableZram"] = false;
 	mBoolMap["EnableKodi"] = true;
 	mBoolMap["ShowBatteryIndicator"] = true;
 	mBoolMap["ShowNetworkIndicator"] = true;
