@@ -104,6 +104,7 @@ void Settings::setDefaults()
 	mBoolMap["QuickSystemSelect"] = true;
 	mBoolMap["MoveCarousel"] = true;
 	mBoolMap["SaveGamelistsOnExit"] = true;
+	mBoolMap["EnableZram"] = false;
 	mBoolMap["ShowBatteryIndicator"] = true;
 	mBoolMap["ShowNetworkIndicator"] = true;
 	mStringMap["ShowBattery"] = "text";

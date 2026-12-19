@@ -2080,7 +2080,20 @@ void GuiMenu::openOtherSettings()
 		}
 	});
 
-
+	// Zram
+	auto ZramStatus = std::make_shared<SwitchComponent>(mWindow);
+	ZramStatus->setState(Settings::getInstance()->getBool("EnableZram"));
+	s->addWithLabel(_("Zram 1GB"), ZramStatus);
+	s->addSaveFunc([this, s, ZramStatus]
+	{
+	  if (Settings::getInstance()->setBool("EnableZram", ZramStatus->getState()))
+	  {
+        if (Settings::getInstance()->getBool("EnableZram") == 1)
+            runSystemCommand("[ -z $(sudo grep enable_zram /var/spool/cron/crontabs/root) ] && /usr/local/bin/enable_zram && echo '@reboot /usr/local/bin/enable_zram &' | sudo tee -a /var/spool/cron/crontabs/root && /usr/local/bin/enable_zram &", "", nullptr);
+	    else
+            runSystemCommand("sudo sed -i '/@reboot \\/usr\\/local\\/bin\\/enable_zram/d' /var/spool/cron/crontabs/root && sudo swapoff /dev/zram0 && sudo zramctl --reset /dev/zram0 &", "", nullptr);
+	  }
+	});
 
 
 	s->updatePosition();
