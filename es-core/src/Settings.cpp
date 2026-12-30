@@ -131,6 +131,7 @@ void Settings::setDefaults()
 	mBoolMap["ScanPorts"] = false;
 	mBoolMap["InvertVolBtns"] = false;
 	mIntMap["ScreenSaverTime"] = 5*60*1000; // 5 minutes
+	mIntMap["ScrollStartDelay"] = 3000; // ms before a long game name or description starts to scroll
 	mIntMap["ScraperResizeWidth"] = 400;
 	mIntMap["ScraperResizeHeight"] = 0;
 
