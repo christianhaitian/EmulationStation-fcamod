@@ -3,9 +3,10 @@
 
 #include "math/Vector2i.h"
 #include "renderers/Renderer.h"
+#include "Settings.h"
 
 #define AUTO_SCROLL_RESET_DELAY 3000 // ms to reset to top after we reach the bottom
-#define AUTO_SCROLL_DELAY 3000 // ms to wait before we start to scroll
+#define AUTO_SCROLL_DELAY 3000 // default ms to wait before we start to scroll; the ScrollStartDelay setting overrides it
 #define AUTO_SCROLL_SPEED 50 // ms between scrolls
 
 ScrollableContainer::ScrollableContainer(Window* window) : GuiComponent(window),
@@ -35,12 +36,21 @@ void ScrollableContainer::render(const Transform4x4f& parentTrans)
 	Renderer::popClipRect();
 }
 
+// The wait before scrolling starts, from the ScrollStartDelay setting (0 to 10 seconds).
+static int scrollStartDelay()
+{
+	int ms = Settings::getInstance()->getInt("ScrollStartDelay");
+	if (ms < 0 || ms > 10000)
+		ms = AUTO_SCROLL_DELAY;
+	return ms;
+}
+
 void ScrollableContainer::setAutoScroll(bool autoScroll)
 {
 	if(autoScroll)
 	{
 		mScrollDir = Vector2f(0, 1);
-		mAutoScrollDelay = AUTO_SCROLL_DELAY;
+		mAutoScrollDelay = scrollStartDelay();
 		mAutoScrollSpeed = AUTO_SCROLL_SPEED;
 		reset();
 	}else{

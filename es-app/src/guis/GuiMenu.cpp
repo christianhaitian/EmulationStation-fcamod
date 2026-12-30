@@ -1135,6 +1135,12 @@ void GuiMenu::openUISettings()
 	if (!transition_style->hasSelection())
 		transition_style->selectFirstItem();
 
+	// how long a long game name or description waits before it starts to scroll
+	auto scroll_delay = std::make_shared<SliderComponent>(mWindow, 0.f, 10.f, 0.5f, "s");
+	scroll_delay->setValue((float)Settings::getInstance()->getInt("ScrollStartDelay") / 1000.f);
+	s->addWithLabel(_("TEXT SCROLL DELAY"), scroll_delay);
+	s->addSaveFunc([scroll_delay] { Settings::getInstance()->setInt("ScrollStartDelay", (int)Math::round(scroll_delay->getValue() * 1000.f)); });
+
 	s->addWithLabel(_("TRANSITION STYLE"), transition_style);
 	s->addSaveFunc([transition_style] {
 		if (Settings::getInstance()->getString("TransitionStyle") == "instant"
